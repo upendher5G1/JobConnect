@@ -22,20 +22,24 @@ const allowedOrigins = [
 ];
 
 // CORS configuration
+
 app.use(
   cors({
     origin: (origin, callback) => {
+      console.log("REQUEST ORIGIN:", origin);
+      console.log("ALLOWED ORIGINS:", allowedOrigins);
+
       if (!origin || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
 
+      console.log("BLOCKED ORIGIN:", origin);
       return callback(new Error("Origin is not allowed by CORS"));
     },
     credentials: true,
   })
 );
 
-app.use(express.json({ limit: "1mb" }));
 
 // API routes
 app.use("/api/auth", authRoutes);
