@@ -14,6 +14,8 @@ const app = express();
 const allowedOrigins = [
   "http://localhost:5173",
   "https://job-connect-mu-drab.vercel.app",
+  "https://job-connect-upendher.vercel.app",
+  "https://job-connect-git-main-upendher.vercel.app",
   ...(process.env.CLIENT_URL || "")
     .split(",")
     .map((origin) => origin.trim())
