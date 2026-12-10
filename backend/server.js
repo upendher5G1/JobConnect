@@ -11,7 +11,6 @@ import adminRoutes from "./routes/adminRoutes.js";
 
 const app = express();
 
-// Allowed frontend origins
 const allowedOrigins = [
   "http://localhost:5173",
   "https://job-connect-mu-drab.vercel.app",
@@ -21,25 +20,22 @@ const allowedOrigins = [
     .filter(Boolean),
 ];
 
-// CORS configuration
+const corsOptions = {
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
 
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      console.log("REQUEST ORIGIN:", origin);
-      console.log("ALLOWED ORIGINS:", allowedOrigins);
+    console.error("CORS rejected origin:", origin);
+    return callback(new Error("Origin is not allowed by CORS"));
+  },
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+};
 
-      if (!origin || allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
-
-      console.log("BLOCKED ORIGIN:", origin);
-      return callback(new Error("Origin is not allowed by CORS"));
-    },
-    credentials: true,
-  })
-);
-
+app.use(cors(corsOptions));
+app.use(express.json({ limit: "1mb" }));
 
 // API routes
 app.use("/api/auth", authRoutes);
@@ -56,7 +52,6 @@ app.get("/", (req, res) => {
   });
 });
 
-// Start server
 const startServer = async () => {
   try {
     await connectDB();
