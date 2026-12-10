@@ -132,7 +132,7 @@ export const loginUser = async (req, res) => {
     }
 
     // Check account status
-    if (!user.isActive) {
+    if (user.isActive === false) {
       return res.status(403).json({
         success: false,
         message: "Your account is inactive"
