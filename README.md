@@ -1,39 +1,146 @@
-# JobConnect
+JobConnect – MERN Stack Job Portal
 
-A MERN job portal with Job Seeker, Recruiter, and Admin roles.
+JobConnect is a full-stack job portal that connects job seekers with recruiters through a centralized platform. Job seekers can explore job opportunities and apply for positions, while recruiters can publish and manage job openings.
 
-## Requirements
-- Node.js 20.19+ or 22.12+
-- MongoDB Atlas or local MongoDB
+🚀 Live Demo
 
-## Setup
+"Visit JobConnect" (https://job-connect-upendher.vercel.app)
 
-### Backend
-1. Open `backend` in a terminal.
-2. Run `npm install`.
-3. Copy `.env.example` to `.env` and enter your MongoDB URI and a strong JWT secret.
-4. Run `npm run dev`.
+✨ Features
 
-Backend runs on `http://localhost:5000` by default.
+Job Seeker
 
-### Frontend
-1. Open `frontend` in another terminal.
-2. Run `npm install`.
-3. Optionally copy `.env.example` to `.env` and set `VITE_API_URL`.
-4. Run `npm run dev`.
+- User registration and login.
+- Browse available jobs.
+- Search and explore job opportunities.
+- View job details.
+- Apply for jobs.
+- Manage personal profile.
+- Track application status.
+- Withdraw applications.
 
-Frontend runs on `http://localhost:5173` by default.
+Recruiter
 
-## Admin account
-Public registration intentionally allows only Job Seeker and Recruiter accounts. To grant Admin access, create a normal account, then change that user's `role` field to `admin` in the MongoDB `users` collection. Log out and sign in again, selecting Admin. Never expose admin registration publicly.
+- Recruiter registration and login.
+- Create and publish job openings.
+- Manage posted jobs.
+- View candidate applications.
+- Update application statuses.
 
-## Main features
-- Authentication and role-based route protection
-- Job Seeker profile, job search, job details, applications and withdrawal
-- Recruiter job posting, editing, closing/deleting jobs, applicant review and status updates
-- Admin overview, user activation/deactivation, job moderation and application review
+Admin
 
-## Notes
-- Resume submission currently accepts a URL. File upload/storage is not configured.
-- For production, configure HTTPS, production CORS, secure HttpOnly cookie-based authentication, input validation, rate limiting, and cloud file storage.
-- Never commit `.env` or share JWT tokens.
+- Admin dashboard.
+- Manage users.
+- Manage recruiters.
+- Monitor job postings and platform activity.
+
+🛠️ Technology Stack
+
+Layer| Technology
+Frontend| React.js, Vite
+Backend| Node.js, Express.js
+Database| MongoDB
+ODM| Mongoose
+Authentication| JWT
+API| REST API
+HTTP Client| Axios
+Deployment| Vercel, Render
+
+🏗️ Application Workflow
+
+        User Registration
+                |
+                v
+          Role Selection
+                |
+       +--------+--------+
+       |                 |
+       v                 v
+   Job Seeker         Recruiter
+       |                 |
+       v                 v
+   Browse Jobs       Post Jobs
+       |                 |
+       v                 v
+   Apply for Jobs    Manage Jobs
+       |                 |
+       v                 v
+ Track Applications Review Candidates
+
+⚙️ Local Setup
+
+1. Clone the repository
+
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd YOUR_PROJECT_FOLDER
+
+2. Backend Setup
+
+cd backend
+npm install
+
+Create your backend environment file and configure:
+
+- MongoDB connection URL.
+- JWT secret.
+- Server port.
+- Frontend URL.
+- Other required application settings.
+
+Start the backend:
+
+npm run dev
+
+3. Frontend Setup
+
+cd frontend
+npm install
+
+Configure the frontend API base URL.
+
+Start the frontend:
+
+npm run dev
+
+🔐 Security
+
+- JWT-based authentication.
+- Role-based access control.
+- Protected routes.
+- Server-side input validation.
+- User-specific data access.
+- Environment-based configuration.
+
+Never commit ".env" files or production credentials to GitHub.
+
+🧪 Testing
+
+Test the backend API and frontend workflows, including:
+
+- Registration and login.
+- Role-based dashboard access.
+- Job creation and browsing.
+- Job applications.
+- Application status updates.
+- Logout functionality.
+
+🔮 Future Improvements
+
+- Resume upload and management.
+- Advanced job recommendations.
+- Email notifications.
+- Recruiter analytics dashboard.
+- Saved jobs and bookmarks.
+- Real-time application updates.
+- AI-powered resume matching.
+
+👨‍💻 Author
+
+Upendher Chary
+
+- GitHub: "upendher5G1" (https://github.com/upendher5G1)
+- LinkedIn: "Upendher" (https://www.linkedin.com/in/upendher)
+
+---
+
+⭐ If you find this project useful, consider giving the repository a star.
